@@ -1,0 +1,38 @@
+<div class="card">
+    <div class="card-header">
+
+        <i class="fa fa-plane"></i> Departures
+
+    </div>
+
+
+    <table class="table">
+        <thead>
+
+            <tr>
+                <th></th>
+                <th>Flight</th>
+                <th>To</th>
+                <th>Time</th>
+                <th>Gate</th>
+                <th>Status</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td><i class="fa fa-star"></i></td>
+                <td><a href="/">{{ flight.flight }}</a></td>
+                <td>{{ flight.place }}</td>
+                <td>{{ flight.time }}</td>
+                <td>{{ flight.gate }}</td>
+                <td><span class="badge bg-{{ flight.colour }}">{{ flight.status }}</span></td>
+
+            </tr>
+
+        </tbody>
+    </table>
+</div>
