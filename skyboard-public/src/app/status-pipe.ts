@@ -1,5 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
+
 @Pipe({
   name: 'status',
   standalone: true
@@ -7,7 +8,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 export class StatusPipe implements PipeTransform {
 
-  transform(status: string | string | null | undefined): string {
+  transform(status: string | null | undefined): string {
     
     const _isText = function (s: unknown): boolean {
       return typeof s === 'string' && s.trim() !== '';
@@ -18,7 +19,7 @@ export class StatusPipe implements PipeTransform {
       const thisStatus = status.toLowerCase();
       let colour = 'warning';
 
-      if (thisStatus == 'on time ' || thisStatus === 'landed'){
+      if (thisStatus == 'on time' || thisStatus === 'landed'){
           colour = 'success';
       }
 
@@ -26,7 +27,7 @@ export class StatusPipe implements PipeTransform {
           colour = 'danger';
       }
 
-      return '${colour}';
+      return `${colour}`;
     }
 
     else {

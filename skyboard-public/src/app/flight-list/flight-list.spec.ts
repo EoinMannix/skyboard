@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FlightList } from './flight-list';
 
+
 describe('FlightList', () => {
   let component: FlightList;
   let fixture: ComponentFixture<FlightList>;

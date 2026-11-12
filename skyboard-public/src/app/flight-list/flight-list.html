@@ -21,7 +21,7 @@
         </thead>
 
         <tbody>
-
+           @for (flight of flights; track flight._id){
             <tr>
 
                 <td><i class="fa fa-star"></i></td>
@@ -29,10 +29,10 @@
                 <td>{{ flight.place }}</td>
                 <td>{{ flight.time }}</td>
                 <td>{{ flight.gate }}</td>
-                <td><span class="badge bg-{{ flight.colour }}">{{ flight.status }}</span></td>
+                <td><span class="badge bg-{{ flight.status | status }}">{{ flight.status }}</span></td>
 
             </tr>
-
+        }
         </tbody>
     </table>
 </div>
