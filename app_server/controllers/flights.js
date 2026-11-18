@@ -64,7 +64,7 @@ const dashboard = function(req, res) {
             console.log('API error or no flights in body:', body);
         }
         _renderDashboard(req, res, airport);
-    });
+    }); 
 };
 
 const airportCreate = function(req, res) {
