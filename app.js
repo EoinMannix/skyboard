@@ -1,5 +1,6 @@
 require('dotenv').config();
 require('./app_api/models/db');
+const cors = require('cors');
 const apiRoutes = require('./app_api/routes/index');
 var indexRouter = require('./app_server/routes/index');
 
@@ -19,6 +20,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.use('/api', cors({
+  origin: 'http://localhost:4200',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept']
+}));
 
 app.use('/', indexRouter);
 app.use('/api', apiRoutes);
