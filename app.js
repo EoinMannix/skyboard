@@ -3,6 +3,11 @@ require('./app_api/models/db');
 const cors = require('cors');
 const apiRoutes = require('./app_api/routes/index');
 var indexRouter = require('./app_server/routes/index');
+const session = require('express-session');
+const passport = require('passport');
+const LocalStrategy = require('passport-local').Strategy;
+const flash = require('connect-flash');
+const Account = require('./app_api/models/account');
 
 var createError = require('http-errors');
 var express = require('express');
@@ -19,8 +24,20 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+app.use(session({
+  secret: 'keyboard cat',
+  resave: false,
+  saveUninitialized: false
+}));
+app.use(passport.initialize());
+app.use(passport.session());
+app.use(flash());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'app_public')));
+
+passport.use(new LocalStrategy (Account.authenticate()));
+passport.serializeUser(Account.serializeUser());
+passport.deserializeUser(Account.deserializeUser());
 
 app.use('/api', cors({
   origin: ['http://localhost:4200', 'http://localhost:3000'],
