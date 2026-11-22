@@ -22,40 +22,7 @@ block content
 
     .col-12.col-lg-9
 
-      .card
-      
-        .card-header
-          i.fa.fa-plane
-          | Departures
-
-        table.table
-
-          thead
-            tr
-              th
-              th Flight
-              th To
-              th Time
-              th Gate
-              th Status
-
-          tbody
-            each flight in departures 
-
-              tr 
-
-                td 
-
-                  +outputStar(flight.starred)
-
-                td 
-                
-                  a(href='/')= flight.flight
-                td= flight.place 
-                td= flight.time 
-                td= flight.gate 
-                td
-                  span(class="badge bg-" + flight.colour)= flight.status
+      app-flight-list Loading...
 
 
       .card
@@ -118,3 +85,6 @@ block content
 
           a(href="/login") Login
           |  to save your own flights.
+
+block scripts 
+  script(type='module', src='/build/browser/main-ZDLPG7CN.js')
