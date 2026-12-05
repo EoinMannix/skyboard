@@ -28,7 +28,7 @@ export class Airport {
 @Service()
 export class SkyboardData {
     private http = inject(HttpClient);
-    private apiBaseUrl = 'http://localhost:3000/api';
+    private apiBaseUrl = '/api';
 
     public async getFlights(airportid: string): Promise<Flight[]> {
         const url = `${this.apiBaseUrl}/airports/${airportid}`;
