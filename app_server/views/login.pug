@@ -23,13 +23,17 @@ block content
 
         .card-body
 
-          form(action="/", method="get")
-            label(for="email") Email
+          form(action="/login", method="post")
+          
+            input#username.form-control(name="username", type="username", required)
+            label(for="username") Username
 
             input#email.form-control(name="email", type="email")
-            label(for="password") Password
+            label(for="email") Email
 
             input#password.form-control(name="password", type="password")
+            label(for="password") Password 
+
             button.btn.btn-primary.float-end Login
             
     .col-12.col-lg-3

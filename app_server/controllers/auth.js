@@ -1,3 +1,6 @@
+const passport = require('passport');
+const Account = require('../../app_api/models/account');
+
 
 const login = function(req, res){
     res.render('login', { title: 'Login' });
