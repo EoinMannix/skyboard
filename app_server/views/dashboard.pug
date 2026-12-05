@@ -83,8 +83,12 @@ block content
 
         .card-body
 
-          a(href="/login") Login
-          |  to save your own flights.
+          if !user
+            a(href="login") Login 
+            | to save your own flights.
+          else 
+            p You are currently logged in as  user.username
+            a.btn.btn-danger(href="/logout") Logout
 
 block scripts 
   script(type='module', src='/build/browser/main-ZDLPG7CN.js')

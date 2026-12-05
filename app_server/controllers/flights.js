@@ -18,6 +18,7 @@ const _renderDashboard = function(req, res, airport){
         },
         departures: airport.flights.filter(flight => flight.direction === 'departure'),
         arrivals: airport.flights.filter(flight => flight.direction === 'arrival'),
+        user: req.user,
         watchlist: [{
             flight: 'EI152',
             status: 'On time',
