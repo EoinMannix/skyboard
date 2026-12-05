@@ -25,15 +25,15 @@ block content
 
           form(action="/login", method="post")
           
-            input#username.form-control(name="username", type="username", required)
             label(for="username") Username
-
-            input#email.form-control(name="email", type="email")
+            input#username.form-control(name="username", type="username", required)
+            
             label(for="email") Email
-
-            input#password.form-control(name="password", type="password")
+            input#email.form-control(name="email", type="email")
+            
             label(for="password") Password 
-
+            input#password.form-control(name="password", type="password")
+            
             button.btn.btn-primary.float-end Login
             
     .col-12.col-lg-3
