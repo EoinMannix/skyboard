@@ -32,7 +32,7 @@ html(data-bs-theme='dark')
             a.nav-link(href='/register') Register
 
     .container-fluid
-      if err && error.length > 0
+      if error && error.length > 0
         .alert.alert-danger(role="alert")= error
       block content
       block scripts
