@@ -12,10 +12,11 @@ router.post('/airports/new', ctrlFlights.airportCreate);
 /* Account pages */
 router.get('/login', ctrlAuth.login);
 router.post('/login',
-    passport.authenticate({ failureRedirect: '/login', failureFlash: true }),
+    passport.authenticate('local', { failureRedirect: '/login', failureFlash: true }),
     ctrlAuth.doLogin
 );
 router.get('/register', ctrlAuth.register);
 router.post('/register', ctrlAuth.doRegister);
+router.get('/logout', ctrlAuth.logout);
 
 module.exports = router;
